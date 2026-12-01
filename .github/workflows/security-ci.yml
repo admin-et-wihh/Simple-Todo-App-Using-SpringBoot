@@ -54,41 +54,41 @@ jobs:
           retention-days: 7
 
 
-  # Stage 2: Static Application Security Testing
-  # sast-scan:
-  #   name: SAST - Semgrep
-  #   runs-on: ubuntu-latest
+  Stage 2: Static Application Security Testing
+  sast-scan:
+    name: SAST - Semgrep
+    runs-on: ubuntu-latest
 
-  #   container:
-  #     image: semgrep/semgrep:latest
+    container:
+      image: semgrep/semgrep:latest
 
-  #   steps:
-  #     - name: Checkout repository
-  #       uses: actions/checkout@v6
-  #       with:
-  #         persist-credentials: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
-  #     - name: Create reports directory
-  #       run: mkdir -p reports
+      - name: Create reports directory
+        run: mkdir -p reports
 
-  #     - name: Run Semgrep SAST scan
-  #       run: |
-  #         semgrep scan \
-  #           --config=p/security-audit \
-  #           --metrics=off \
-  #           --error \
-  #           --strict \
-  #           --json \
-  #           --output=reports/sast.json \
-  #           .
+      - name: Run Semgrep SAST scan
+        run: |
+          semgrep scan \
+            --config=p/security-audit \
+            --metrics=off \
+            --error \
+            --strict \
+            --json \
+            --output=reports/sast.json \
+            .
 
-  #     - name: Upload SAST report
-  #       if: always()
-  #       uses: actions/upload-artifact@v4
-  #       with:
-  #         name: sast-report
-  #         path: reports/sast.json
-  #         retention-days: 7
+      - name: Upload SAST report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sast-report
+          path: reports/sast.json
+          retention-days: 7
 
 
   # Final Security Gate
