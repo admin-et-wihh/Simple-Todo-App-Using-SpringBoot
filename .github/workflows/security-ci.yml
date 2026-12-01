@@ -54,7 +54,7 @@ jobs:
           retention-days: 7
 
 
-  Stage 2: Static Application Security Testing
+#  Stage 2: Static Application Security Testing
   sast-scan:
     name: SAST - Semgrep
     runs-on: ubuntu-latest
