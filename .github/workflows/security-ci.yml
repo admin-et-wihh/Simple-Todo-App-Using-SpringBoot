@@ -153,6 +153,7 @@ jobs:
         run: |
           echo "Secrets Scan: $SECRETS_RESULT"
           echo "SAST Scan: $SAST_RESULT"
+          echo "SCA Scan: $SCA_RESULT"
 
           if [ "$SECRETS_RESULT" != "success" ] || \
              [ "$SAST_RESULT" != "success" ] || \
